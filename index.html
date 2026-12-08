@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU Scheduling Simulator</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>CPU Scheduling Simulator</h1>
+    <p>Enter processes, choose FCFS, SJF, Priority or Round Robin, and see the Gantt chart
+       with completion, waiting and turnaround times. All times are in milliseconds (ms).</p>
+  </header>
+
+  <main>
+    <form id="sim-form" novalidate>
+      <section class="card">
+        <h2>Processes</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Process</th>
+                <th>Arrival Time (ms)</th>
+                <th>Burst Time (ms)</th>
+                <th>Priority (1 = highest)</th>
+                <th><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="process-rows"></tbody>
+          </table>
+        </div>
+        <div class="buttons">
+          <button type="button" id="add-process">+ Add Process</button>
+          <button type="button" id="remove-process">− Remove Process</button>
+        </div>
+      </section>
+
+      <section class="card controls">
+        <label class="field">
+          <span>Algorithm</span>
+          <select id="algorithm">
+            <option value="FCFS">First Come, First Served (FCFS)</option>
+            <option value="SJF">Shortest Job First (SJF, non-preemptive)</option>
+            <option value="PRIORITY">Priority (non-preemptive)</option>
+            <option value="RR">Round Robin (RR, preemptive)</option>
+          </select>
+        </label>
+        <label class="field" id="quantum-field" hidden>
+          <span>Time Quantum (ms)</span>
+          <input id="quantum" type="text" inputmode="numeric" value="4">
+        </label>
+        <div class="buttons">
+          <button type="submit" class="primary">Run Simulation</button>
+          <button type="button" id="reset">Reset to Sample</button>
+          <button type="button" id="clear">Clear All</button>
+        </div>
+      </section>
+    </form>
+
+    <div id="errors" class="errors" role="alert" hidden></div>
+    <p id="notice" class="notice" role="status" hidden>Inputs changed. Select <strong>Run Simulation</strong> to update the results.</p>
+
+    <div id="output" hidden>
+      <section class="card" id="gantt-card">
+        <h2>Gantt Chart <small id="algorithm-name"></small></h2>
+        <div class="scroll"><div id="gantt" class="gantt"></div></div>
+        <p class="axis-label">Time (ms)</p>
+      </section>
+
+      <section class="card" id="queue-card" hidden>
+        <details>
+          <summary>Ready queue after each time slice</summary>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Time slice (ms)</th><th>Ran</th><th>Burst left (ms)</th><th>Ready queue (front first)</th></tr></thead>
+              <tbody id="queue-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="results-card">
+        <h2>Results</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Process</th><th>AT (ms)</th><th>BT (ms)</th><th>Priority</th>
+                <th>CT (ms)</th><th>TAT = CT − AT (ms)</th><th>WT = TAT − BT (ms)</th>
+              </tr>
+            </thead>
+            <tbody id="result-rows"></tbody>
+          </table>
+        </div>
+        <div id="summary" class="summary"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/validation.js"></script>
+  <script src="js/core/metrics.js"></script>
+  <script src="js/algorithms/nonPreemptive.js"></script>
+  <script src="js/algorithms/fcfs.js"></script>
+  <script src="js/algorithms/sjf.js"></script>
+  <script src="js/algorithms/priority.js"></script>
+  <script src="js/algorithms/roundRobin.js"></script>
+  <script src="js/core/scheduler.js"></script>
+  <script src="js/ui/gantt.js"></script>
+  <script src="js/ui/results.js"></script>
+  <script src="js/ui/app.js"></script>
+</body>
+</html>
